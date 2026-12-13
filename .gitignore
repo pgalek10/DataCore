@@ -1,0 +1,26 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build files
+build/
+cmake-build-*/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Temporary files
+*.log
+*.tmp
+
+# Data files
+data/raw/
+data/processed/
