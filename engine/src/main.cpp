@@ -1,9 +1,42 @@
 #include <iostream>
 #include "datacore/engine.hpp"
-
+#include "datacore/data_table.hpp"
+#include <stdexcept>
 int main()
 {
 	datacore::DataEngine engine;
+	datacore::DataTable table;
+
+	datacore::TripRecord trip1{ 101, 5.7, 18.50 };
+	datacore::TripRecord trip2{ 102, 12.3, 35.00 };
+	datacore::TripRecord trip3{ 103, 3.2, 12.00 };
+	
+	table.add_record(trip1);
+	table.add_record(trip2);
+	table.add_record(trip3);
+
+	std::cout << "number of records: " << table.size() << '\n';
+	
+	const auto& trip = table.at(1);
+	
+	std::cout << "Trip ID: " << trip.trip_record << "\n";
+	std::cout << "Distance: " << trip.distance << '\n';
+	std::cout << "Fare: " << trip.fare << '\n';
+	datacore::DataTable empty_table;
+
+	std::cout << "Empty table size: " << empty_table.size() << '\n';
+	try {
+		const auto& trip = empty_table.at(0);
+	}
+	catch (const std::out_of_range& error) {
+		std::cout << "Empty table error: " << error.what() << '\n';
+	}
+	try {
+		const auto& trip = table.at(5);
+	}
+	catch (const std::out_of_range& error) {
+		std::cout << "Error: " << error.what() << "\n";
+	}
 	
 	engine.initialize();
 
