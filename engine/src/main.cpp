@@ -25,6 +25,11 @@ int main()
 	datacore::DataTable empty_table;
 
 	std::cout << "Empty table size: " << empty_table.size() << '\n';
+
+	std::cout << "Is empty_table empty? " << std::boolalpha << empty_table.empty() << "\n";
+	std::cout << "Is table empty? " << table.empty() << '\n';
+
+
 	try {
 		const auto& trip = empty_table.at(0);
 	}
@@ -37,6 +42,10 @@ int main()
 	catch (const std::out_of_range& error) {
 		std::cout << "Error: " << error.what() << "\n";
 	}
+	
+	table.clear();
+	std::cout << "Table size after clear: " << table.size() << '\n';
+	std::cout << "Is table empty after clear? " << table.empty() << '\n';
 	
 	engine.initialize();
 

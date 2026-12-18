@@ -15,7 +15,9 @@ namespace datacore {
 
 			void add_record(const TripRecord& record);
 			[[nodiscard]] std::size_t size() const;
+			[[nodiscard]] bool empty() const;
 			[[nodiscard]] const TripRecord& at(std::size_t index) const;
+			void clear();
 	};
 }
 #endif

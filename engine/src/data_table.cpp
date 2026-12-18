@@ -9,8 +9,14 @@ namespace datacore {
 		
 		return records_.size();
 	}
+	bool DataTable::empty() const {
+		return records_.empty();
+	}
 
 	const TripRecord& DataTable::at(std::size_t index) const {
 		return records_.at(index);
+	}
+	void DataTable::clear() {
+		records_.clear();
 	}
 }
