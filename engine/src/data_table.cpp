@@ -1,4 +1,5 @@
 #include "datacore/data_table.hpp"
+#include <algorithm>
 
 namespace datacore {
 	void DataTable::add_record(const TripRecord& record) {
@@ -39,4 +40,21 @@ namespace datacore {
 
 		return result;
 	}
+	DataTable DataTable::sort(const std::function<bool(const TripRecord&, const TripRecord&)>& comparator) const
+	{
+		DataTable result;
+
+		for (const auto& record : records_)
+		{
+			result.add_record(record);
+		}
+		std::sort(result.records_.begin(), result.records_.end(), comparator);
+
+		return result;
+
+	}
+
+
+
+
 }

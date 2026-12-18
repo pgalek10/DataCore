@@ -22,10 +22,22 @@ int main()
 			return trip.fare > 20;
 		}
 	);
+	datacore::DataTable sorted_trips = table.sort([](const datacore::TripRecord& a, const datacore::TripRecord& b) {
+			return a.fare < b.fare;
+
+		}
+	);
+
 	std::cout << "\n Expensive trips:\n";
 	for (const auto& trip : expensive_trips) {
 		std::cout << "Trip ID: " << trip.trip_record << ", Fare: " << trip.fare << '\n';
 	}
+
+	std::cout << "\nSorted trips by fare: \n";
+	for (const auto& trip : sorted_trips) {
+		std::cout << "Trip ID: " << trip.trip_record << ", Fare: " << trip.fare << '\n';
+	}
+
 
 
 	for (const auto& trip : table) {

@@ -25,6 +25,8 @@ namespace datacore {
 			[[nodiscard]] const TripRecord& at(std::size_t index) const;
 			
 			[[nodiscard]] DataTable filter(const std::function<bool(const TripRecord&)>& condition)const;
+			[[nodiscard]] DataTable sort(const std::function<bool(const TripRecord&, const TripRecord&)>& comparator) const;
+	
 	};
 }
 #endif
