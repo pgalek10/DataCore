@@ -1,7 +1,8 @@
 #ifndef  DATACORE_DATA_TABLE_HPP
-#define DAYACORE_DATA_TABLE_HPP
+#define DATACORE_DATA_TABLE_HPP
 #include <vector>
 #include <cstddef>
+#include <functional>
 namespace datacore {
 	struct TripRecord {
 		int trip_record;
@@ -12,12 +13,18 @@ namespace datacore {
 		private:
 			std::vector<TripRecord> records_;
 		public:
+			using const_iterator = std::vector<TripRecord>::const_iterator;
+			[[nodiscard]] const_iterator begin() const;
+			[[nodiscard]] const_iterator end() const;
 
 			void add_record(const TripRecord& record);
 			[[nodiscard]] std::size_t size() const;
 			[[nodiscard]] bool empty() const;
-			[[nodiscard]] const TripRecord& at(std::size_t index) const;
+
 			void clear();
+			[[nodiscard]] const TripRecord& at(std::size_t index) const;
+			
+			[[nodiscard]] DataTable filter(const std::function<bool(const TripRecord&)>& condition)const;
 	};
 }
 #endif

@@ -19,4 +19,24 @@ namespace datacore {
 	void DataTable::clear() {
 		records_.clear();
 	}
+	DataTable::const_iterator DataTable::begin() const {
+		return records_.begin(); 
+	}
+	DataTable::const_iterator DataTable::end() const {
+		return records_.end();
+	}
+	DataTable DataTable::filter(const std::function<bool(const TripRecord&)>& condition)const
+	{
+		DataTable result;
+
+		for (const auto& record : records_) {
+			if (condition(record)) {
+
+				result.add_record(record);
+			}
+
+		}
+
+		return result;
+	}
 }

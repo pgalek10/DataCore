@@ -15,6 +15,25 @@ int main()
 	table.add_record(trip2);
 	table.add_record(trip3);
 
+	
+	datacore::DataTable expensive_trips = table.filter([](const datacore::TripRecord& trip){
+			
+		
+			return trip.fare > 20;
+		}
+	);
+	std::cout << "\n Expensive trips:\n";
+	for (const auto& trip : expensive_trips) {
+		std::cout << "Trip ID: " << trip.trip_record << ", Fare: " << trip.fare << '\n';
+	}
+
+
+	for (const auto& trip : table) {
+
+		std::cout << "Trip ID: " << trip.trip_record << '\n';
+
+	}
+
 	std::cout << "number of records: " << table.size() << '\n';
 	
 	const auto& trip = table.at(1);
