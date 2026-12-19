@@ -29,6 +29,8 @@ namespace datacore {
 	
 			[[nodiscard]] double sum_fare() const;
 			[[nodiscard]] double average_fare() const;
+			[[nodiscard]] double min_fare() const;
+			[[nodiscard]] double max_fare() const;
 
 	};
 }

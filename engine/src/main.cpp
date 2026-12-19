@@ -40,6 +40,8 @@ int main()
 
 	std::cout << "\nTotal fare: " << table.sum_fare() << '\n';
 	std::cout << "Average fare: " << table.average_fare() << '\n';
+	std::cout << "Minimum fare: " << table.min_fare() << '\n';
+	std::cout << "Maximum fare: " << table.max_fare() << '\n';
 
 	for (const auto& trip : table) {
 

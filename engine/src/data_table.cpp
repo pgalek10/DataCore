@@ -77,6 +77,48 @@ namespace datacore {
 		return total / size();
 
 	}
+	double DataTable::min_fare() const {
+
+
+		if (empty()) {
+
+			return 0.0;
+		}
+		double min_fare = records_[0].fare;
+
+		for (const auto& record : records_) {
+			if (record.fare < min_fare) {
+				min_fare = record.fare;
+			}
+		}
+
+		return min_fare;
+
+	}
+	double DataTable::max_fare() const {
+
+		if (empty()) {
+
+			return 0.0;
+		}
+
+		double max_fare = records_[0].fare;
+
+		for (const auto& record : records_) {
+
+			if (record.fare > max_fare) {
+
+				max_fare = record.fare;
+
+			}
+
+		}
+
+		return max_fare;
+
+
+
+	}
 
 	
 
