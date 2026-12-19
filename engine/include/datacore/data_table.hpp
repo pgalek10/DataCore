@@ -3,6 +3,7 @@
 #include <vector>
 #include <cstddef>
 #include <functional>
+#include <unordered_map>
 namespace datacore {
 	struct TripRecord {
 		int trip_record;
@@ -31,6 +32,10 @@ namespace datacore {
 			[[nodiscard]] double average_fare() const;
 			[[nodiscard]] double min_fare() const;
 			[[nodiscard]] double max_fare() const;
+
+			[[nodiscard]] std::unordered_map<double, double> group_by(const std::function<double(const TripRecord&)>& key_selector) const;
+
+
 
 	};
 }

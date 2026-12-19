@@ -9,7 +9,7 @@ int main()
 
 	datacore::TripRecord trip1{ 101, 5.7, 18.50 };
 	datacore::TripRecord trip2{ 102, 12.3, 35.00 };
-	datacore::TripRecord trip3{ 103, 3.2, 12.00 };
+	datacore::TripRecord trip3{ 103, 12.3, 12.00 };
 	
 	table.add_record(trip1);
 	table.add_record(trip2);
@@ -42,6 +42,27 @@ int main()
 	std::cout << "Average fare: " << table.average_fare() << '\n';
 	std::cout << "Minimum fare: " << table.min_fare() << '\n';
 	std::cout << "Maximum fare: " << table.max_fare() << '\n';
+
+
+
+	// grupowanie testy 
+	auto grouped_trips = table.group_by([](const datacore::TripRecord& record) {
+		
+			return record.distance;
+
+		}
+	);
+
+	std::cout << "\nTotal fare by distance: \n";
+
+	for (const auto& group : grouped_trips) {
+
+		std::cout << "Distance: " << group.first << ", Total fare: " << group.second << '\n';
+	}
+
+
+
+
 
 	for (const auto& trip : table) {
 

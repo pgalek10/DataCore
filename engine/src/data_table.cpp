@@ -119,6 +119,19 @@ namespace datacore {
 
 
 	}
+	std::unordered_map<double, double> DataTable::group_by(const std::function<double(const TripRecord&)>& key_selector)const {
+		
+		std::unordered_map<double, double> result;
+
+		for (const auto& record : records_) {
+
+			double key = key_selector(record);
+			result[key] += record.fare;
+
+		}
+
+		return result;
+	}
 
 	
 
