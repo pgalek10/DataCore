@@ -53,8 +53,32 @@ namespace datacore {
 		return result;
 
 	}
+	double DataTable::sum_fare() const {
 
+		double total = 0.0;
+		for (const auto& record : records_) {
+			
+			total += record.fare;
+		}
+		return total;
 
+	}
+	double DataTable::average_fare() const {
+
+		if (empty()) {
+			return 0.0;
+		}
+		double total = 0.0;
+
+		for (const auto& record : records_) {
+			total += record.fare;
+		}
+		
+		return total / size();
+
+	}
+
+	
 
 
 }

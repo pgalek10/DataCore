@@ -27,6 +27,9 @@ namespace datacore {
 			[[nodiscard]] DataTable filter(const std::function<bool(const TripRecord&)>& condition)const;
 			[[nodiscard]] DataTable sort(const std::function<bool(const TripRecord&, const TripRecord&)>& comparator) const;
 	
+			[[nodiscard]] double sum_fare() const;
+			[[nodiscard]] double average_fare() const;
+
 	};
 }
 #endif
