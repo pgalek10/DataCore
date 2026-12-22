@@ -24,3 +24,9 @@ TEST(DataTableTest, AtReturnsCorrectRecord)
     EXPECT_DOUBLE_EQ(result.distance, 2.5);
     EXPECT_DOUBLE_EQ(result.fare, 18.50);
 }
+TEST(DataTableTest, AtThrowsExceptionForInvalidIndex)
+{
+    datacore::DataTable table;
+
+    EXPECT_THROW(table.at(0), std::out_of_range);
+}
