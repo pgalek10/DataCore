@@ -8,7 +8,8 @@ target_link_libraries(datacore_tests
         GTest::gtest_main
 )
 
-add_test(
-    NAME datacore_tests
-    COMMAND datacore_tests
+include(GoogleTest)
+
+gtest_add_tests(
+    TARGET datacore_tests
 )
