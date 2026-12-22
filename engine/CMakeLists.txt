@@ -17,3 +17,7 @@ target_compile_features(datacore_engine PUBLIC cxx_std_20)
 add_executable(datacore src/main.cpp)
 
 target_link_libraries(datacore PRIVATE datacore_engine)
+
+
+# Unit tests
+add_subdirectory(tests)
