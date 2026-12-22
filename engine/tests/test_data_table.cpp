@@ -67,3 +67,100 @@ TEST(DataTableTest, FilterReturnsEmptyTableWhenNoRecordsMatch)
     EXPECT_TRUE(filtered.empty());
     EXPECT_EQ(filtered.size(), 0);
 }
+TEST(DataTableTest, SortReturnsRecordsInAscendingOrder)
+{
+    datacore::DataTable table;
+
+    table.add_record({ 101, 12.0, 50.00 });
+    table.add_record({ 102, 2.5, 18.50 });
+    table.add_record({ 103, 8.0, 35.00 });
+
+    const auto sorted = table.sort(
+        [](const datacore::TripRecord& a, const datacore::TripRecord& b)
+        {
+            return a.distance < b.distance;
+        }
+    );
+
+    EXPECT_EQ(sorted.at(0).trip_record, 102);
+    EXPECT_EQ(sorted.at(1).trip_record, 103);
+    EXPECT_EQ(sorted.at(2).trip_record, 101);
+}
+TEST(DataTableTest, SortDoesNotModifyOriginalTable)
+{
+    datacore::DataTable table;
+
+    table.add_record({ 101, 12.0, 50.00 });
+    table.add_record({ 102, 2.5, 18.50 });
+    table.add_record({ 103, 8.0, 35.00 });
+
+    const auto sorted = table.sort(
+        [](const datacore::TripRecord& a, const datacore::TripRecord& b)
+        {
+            return a.distance < b.distance;
+        }
+    );
+
+    EXPECT_EQ(table.at(0).trip_record, 101);
+    EXPECT_EQ(table.at(1).trip_record, 102);
+    EXPECT_EQ(table.at(2).trip_record, 103);
+}
+TEST(DataTableTest, SumFareReturnsCorrectTotal)
+{
+    datacore::DataTable table;
+
+    table.add_record({ 101, 2.5, 18.50 });
+    table.add_record({ 102, 8.0, 35.00 });
+    table.add_record({ 103, 12.0, 50.00 });
+
+    EXPECT_DOUBLE_EQ(table.sum_fare(), 103.50);
+}
+TEST(DataTableTest, AverageFareReturnsCorrectAverage)
+{
+    datacore::DataTable table;
+
+    table.add_record({ 101, 2.5, 18.50 });
+    table.add_record({ 102, 8.0, 35.00 });
+    table.add_record({ 103, 12.0, 50.00 });
+
+    EXPECT_DOUBLE_EQ(table.average_fare(), 34.50);
+}
+TEST(DataTableTest, MinFareReturnsSmallestValue)
+{
+    datacore::DataTable table;
+
+    table.add_record({ 101, 2.5, 18.50 });
+    table.add_record({ 102, 8.0, 35.00 });
+    table.add_record({ 103, 12.0, 50.00 });
+
+    EXPECT_DOUBLE_EQ(table.min_fare(), 18.50);
+}
+TEST(DataTableTest, MaxFareReturnsLargestValue)
+{
+    datacore::DataTable table;
+
+    table.add_record({ 101, 2.5, 18.50 });
+    table.add_record({ 102, 8.0, 35.00 });
+    table.add_record({ 103, 12.0, 50.00 });
+
+    EXPECT_DOUBLE_EQ(table.max_fare(), 50.00);
+}
+TEST(DataTableTest, GroupByDistanceSumsFares)
+{
+    datacore::DataTable table;
+
+    table.add_record({ 101, 2.5, 18.50 });
+    table.add_record({ 102, 2.5, 20.00 });
+    table.add_record({ 103, 8.0, 35.00 });
+
+    const auto grouped = table.group_by(
+        [](const datacore::TripRecord& record)
+        {
+            return record.distance;
+        }
+    );
+
+    EXPECT_EQ(grouped.size(), 2);
+    EXPECT_DOUBLE_EQ(grouped.at(2.5), 38.50);
+    EXPECT_DOUBLE_EQ(grouped.at(8.0), 35.00);
+}
