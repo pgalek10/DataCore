@@ -4,6 +4,7 @@
 add_library(datacore_engine STATIC
     src/engine.cpp
     src/data_table.cpp
+    src/binary_storage.cpp
 )
 
 target_include_directories(datacore_engine
