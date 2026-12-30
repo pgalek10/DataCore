@@ -2,6 +2,7 @@
 #include <gtest/gtest.h>
 #include <filesystem>
 #include <fstream>
+#include <random>
 
 TEST(BinaryStorageTest, WriteAndReadSingleRecord)
 {
@@ -132,5 +133,42 @@ TEST(BinaryStorageTest, ReadRecordsIntoDataTable)
     EXPECT_EQ(table.size(), 3);
     EXPECT_DOUBLE_EQ(table.sum_fare(), 76.00);
 
+    std::filesystem::remove(filename);
+}
+TEST(BinaryStorageTest, WriteAndReadLargeNumberOfRecords)
+{
+    datacore::BinaryStorage storage;
+    datacore::DataTable table;
+
+    const std::string filename = "binary_storage_large_test.bin";
+
+    std::filesystem::remove(filename);
+
+    std::mt19937 generator(12345);
+    std::uniform_real_distribution<double> distance_distribution(0.1, 50.0);
+    std::uniform_real_distribution<double> fare_distribution(5.0, 200.0);
+
+    for (int i = 0; i < 10000; ++i)
+    {
+        double distance = distance_distribution(generator);
+        double fare = fare_distribution(generator);
+
+        datacore::TripRecord trip{
+            i + 1,
+            distance,
+            fare
+        };
+
+        storage.write_record(filename, trip);
+        
+    }
+    const auto records = storage.read_records(filename);
+    for (const auto& record : records)
+    {
+        table.add_record(record);
+    }
+    EXPECT_EQ(records.size(), 10000);
+    EXPECT_EQ(table.size(), 10000);
+    EXPECT_GT(table.sum_fare(), 0.0);
     std::filesystem::remove(filename);
 }
