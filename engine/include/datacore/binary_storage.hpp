@@ -3,6 +3,7 @@
 
 #include <string>
 #include "datacore/data_table.hpp"
+#include <vector>
 
 namespace datacore
 {
@@ -13,6 +14,7 @@ namespace datacore
             const std::string& filename,
             const TripRecord& record
         );
+        [[nodiscard]] std::vector<TripRecord> read_records(const std::string& filename);
     };
 }
 

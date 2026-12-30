@@ -28,4 +28,36 @@ namespace datacore {
 		}
 
 	}
+	std::vector<TripRecord> BinaryStorage::read_records(const std::string& filename) {
+
+		std::ifstream file(filename, std::ios::binary);
+		if (!file.is_open()) {
+			throw std::runtime_error("Could not open binary file.");
+		}
+		std::vector<TripRecord> records;
+		TripRecord record;
+		while (file) {
+			
+			file.read(reinterpret_cast<char*>(&record.trip_record), sizeof(record.trip_record));
+			if (!file)
+			{
+				if (file.eof() && file.gcount() == 0)
+				{
+					break;
+				}
+
+				throw std::runtime_error("Could not read trip record ID.");
+			}
+			file.read(reinterpret_cast<char*>(&record.distance),sizeof(record.distance));
+			file.read(reinterpret_cast<char*>(&record.fare), sizeof(record.fare));
+			if (!file)
+			{
+				throw std::runtime_error("Could not read complete trip record.");
+			}
+			records.push_back(record);
+		
+
+		}
+		return records;
+	}
 }
