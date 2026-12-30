@@ -104,4 +104,33 @@ TEST(BinaryStorageTest, ReadIncompleteRecordThrowsException)
 
     std::filesystem::remove(filename);
 
+} 
+TEST(BinaryStorageTest, ReadRecordsIntoDataTable)
+{
+    datacore::BinaryStorage storage;
+    datacore::DataTable table;
+
+    const std::string filename = "binary_storage_integration_test.bin";
+
+    std::filesystem::remove(filename);
+
+    datacore::TripRecord trip1{ 101, 2.5, 18.50 };
+    datacore::TripRecord trip2{ 102, 5.0, 25.00 };
+    datacore::TripRecord trip3{ 103, 7.5, 32.50 };
+
+    storage.write_record(filename, trip1);
+    storage.write_record(filename, trip2);
+    storage.write_record(filename, trip3);
+
+    const auto records = storage.read_records(filename);
+
+    for (const auto& record : records)
+    {
+        table.add_record(record);
+    }
+
+    EXPECT_EQ(table.size(), 3);
+    EXPECT_DOUBLE_EQ(table.sum_fare(), 76.00);
+
+    std::filesystem::remove(filename);
 }
