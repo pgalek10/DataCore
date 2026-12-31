@@ -78,6 +78,25 @@ TEST(BinaryStorageTest, ReadEmptyFile)
     std::filesystem::remove(filename);
 
 }
+TEST(BinaryStorageTest, WriteEmptyVector)
+{
+    datacore::BinaryStorage storage;
+
+    const std::string filename = "binary_storage_empty_vector_test.bin";
+
+    std::filesystem::remove(filename);
+
+    const std::vector<datacore::TripRecord> records;
+
+    storage.write_records(filename, records);
+
+    const auto loaded_records = storage.read_records(filename);
+
+    EXPECT_TRUE(loaded_records.empty());
+
+    std::filesystem::remove(filename);
+}
+
 TEST(BinaryStorageTest, ReadIncompleteRecordThrowsException)
 {
 
@@ -139,6 +158,7 @@ TEST(BinaryStorageTest, WriteAndReadLargeNumberOfRecords)
 {
     datacore::BinaryStorage storage;
     datacore::DataTable table;
+    std::vector<datacore::TripRecord> records_to_write;
 
     const std::string filename = "binary_storage_large_test.bin";
 
@@ -159,9 +179,10 @@ TEST(BinaryStorageTest, WriteAndReadLargeNumberOfRecords)
             fare
         };
 
-        storage.write_record(filename, trip);
+        records_to_write.push_back(trip);
         
     }
+    storage.write_records(filename, records_to_write);
     const auto records = storage.read_records(filename);
     for (const auto& record : records)
     {

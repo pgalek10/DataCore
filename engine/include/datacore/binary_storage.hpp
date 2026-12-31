@@ -10,10 +10,9 @@ namespace datacore
     class BinaryStorage
     {
     public:
-        void write_record(
-            const std::string& filename,
-            const TripRecord& record
-        );
+        void write_record(const std::string& filename, const TripRecord& record);
+        void write_records(const std::string& filename, const std::vector<TripRecord>& records);
+
         [[nodiscard]] std::vector<TripRecord> read_records(const std::string& filename);
     };
 }

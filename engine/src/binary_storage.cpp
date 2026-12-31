@@ -28,6 +28,37 @@ namespace datacore {
 		}
 
 	}
+	void BinaryStorage::write_records(const std::string& filename, const std::vector<TripRecord>& records)
+	{
+		std::ofstream file(filename, std::ios::binary | std::ios::app);
+
+		if (!file.is_open()) {
+			throw std::runtime_error("Could not open binary file.");
+		}
+
+		for (const auto& record : records)
+		{
+			file.write(
+				reinterpret_cast<const char*>(&record.trip_record),
+				sizeof(record.trip_record)
+			);
+
+			file.write(
+				reinterpret_cast<const char*>(&record.distance),
+				sizeof(record.distance)
+			);
+
+			file.write(
+				reinterpret_cast<const char*>(&record.fare),
+				sizeof(record.fare)
+			);
+
+			if (!file) {
+				throw std::runtime_error("Could not write records to file.");
+			}
+		}
+	}
+
 	std::vector<TripRecord> BinaryStorage::read_records(const std::string& filename) {
 
 		std::ifstream file(filename, std::ios::binary);
